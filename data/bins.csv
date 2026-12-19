@@ -1,0 +1,7 @@
+bin_id,location,waste_level,waste_kg
+B001,Town Hall,95,95
+B002,Library,35,35
+B003,Hospital,88,88
+B004,Market,98,98
+B005,School,65,65
+B006,Railway Station,82,82

@@ -1,0 +1,55 @@
+python -m venv venv  //venv\Scripts\activate
+pip install pandas matplotlib  //install pandas for data analysis and matplotlib for creating charts, graphs, and plots.
+folder structure created (agents, data, main.py requirement.txt etc)
+Create the CSV datasets
+Create the Monitoring Agent
+Create the Decision Agent
+Create the Vehicle Agent
+Connect all three agents (main.py)
+create an empty file named __init__.py inside the agents folder.
+
+
+implementation will use:
+- Python – main programming language.
+- LangGraph – multi-agent workflow orchestration.
+- Pydantic – structured message and data validation.
+- Pandas – simulated dataset processing.
+- Gemini API – optional LLM integration.
+- NetLogo – optional agent-based visual simulation, if time permits.
+
+--------------------------------------------
+Agent 1 – Monitoring Agent
+Input: Waste-bin dataset.
+
+Actions:
+- Read waste levels.
+- Identify bins requiring collection.
+- Detect urgent situations.
+- Send collection requests to the Decision Agent.
+
+--------------------------------------------
+Agent 2 – Decision Agent
+The Decision Agent should do more than use simple if/else statements.
+
+It will calculate a utility score using multiple factors.
+
+For example:
+\[
+U = 0.7W + 0.3(100-D_n)
+\]
+
+Where:
+- \(W\) = waste percentage.
+- \(D_n\) = normalised distance.
+- \(U\) = utility score.
+
+--------------------------------------------
+Agent 3 – Vehicle Coordination Agent
+This agent will use the Contract Net Protocol.
+
+The five stages are:
+1. Recognition – identify a collection task.
+2. Announcement – announce the task to vehicles.
+3. Bidding – suitable vehicles submit bids.
+4. Awarding – choose the most suitable vehicle.
+5. Execution – perform the collection assignment.

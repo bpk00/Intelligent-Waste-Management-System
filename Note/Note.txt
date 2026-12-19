@@ -1,0 +1,29 @@
+Step 1 – Set up Python project and folder structure
+    Create the project and Python environment.
+
+Step 2 – Prepare sample bin and vehicle datasets
+    Create bins.csv and vehicles.csv.
+
+Step 3 – Implement Monitoring Agent
+    Read waste levels and identify collection candidates.
+
+Step 4 – Implement Decision Agent
+    Calculate priorities and utility scores.
+
+Step 5 – Implement Vehicle Agent
+    Check capacity and select suitable vehicles.
+
+Step 6 – Implement agent communication
+    Pass structured messages between the three agents.
+
+Step 7 – Implement route planning
+    Recommend collection routes using simulated distances.
+
+Step 8 – Implement negotiation and recovery
+    Compare vehicle bids and handle vehicle failures.
+
+Step 9 – Run simulations and record results
+    Test different scenarios and compare policies.
+
+Step 10 – Prepare report and viva demonstration
+    Document architecture, implementation and evaluation.

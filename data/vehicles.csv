@@ -1,0 +1,6 @@
+vehicle_id,capacity,current_location,available
+V001,150,Town Hall,True
+V002,200,Market,True
+V003,100,Hospital,True
+V004,150,Depot,True
+V005,150,Depot,True

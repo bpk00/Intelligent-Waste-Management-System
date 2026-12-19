@@ -1,0 +1,5 @@
+pandas
+langgraph
+pydantic
+python-dotenv
+google-genai
