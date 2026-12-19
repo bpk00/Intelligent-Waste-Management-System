@@ -716,57 +716,93 @@ if result:
 
     routes = result.get("final_routes", {})
 
+    vehicle_locations = {
+        str(row.vehicle_id): str(row.current_location)
+        for row in vehicles_data.itertuples()
+    }
+
     if routes:
 
-        columns = st.columns(min(len(routes), 3))
+        for vehicle_id, route in routes.items():
 
-        vehicle_locations = {
-            str(row.vehicle_id): str(row.current_location)
-            for row in vehicles_data.itertuples()
-        }
-
-        for index, (vehicle_id, route) in enumerate(routes.items()):
-
-            start = vehicle_locations.get(vehicle_id, "Unknown")
+            start = vehicle_locations.get(
+                vehicle_id,
+                "Unknown"
+            )
 
             current = start
             total_distance = 0
 
-            for stop in route:
+            route_data = []
+
+            # Starting location
+            route_data.append({
+                "Stop": "START",
+                "Location": start,
+                "Distance from Previous": "—",
+                "Type": "Vehicle Starting Point"
+            })
+
+            # Collection stops
+            for number, stop in enumerate(route, start=1):
 
                 try:
-
-                    total_distance += float(
+                    distance = float(
                         distance_data.loc[current, stop]
                     )
-
                 except (KeyError, TypeError, ValueError):
+                    distance = 0
 
-                    pass
+                total_distance += distance
+
+                route_data.append({
+                    "Stop": number,
+                    "Location": stop,
+                    "Distance from Previous": f"{distance:.1f} km",
+                    "Type": "Waste Collection"
+                })
 
                 current = stop
 
+            # Calculate total route distance
 
-            with columns[index % len(columns)]:
+            route_df = pd.DataFrame(route_data)
 
-                with st.container(border=True):
+            with st.container(border=True):
 
-                    st.markdown(f"**🚛 Vehicle {vehicle_id}**")
+                st.markdown(f"### Vehicle {vehicle_id}")
 
-                    st.metric(
-                        "Route Distance",
-                        f"{total_distance:.1f} km"
+                col1, col2, col3 = st.columns(3)
+
+                assigned_count = sum(
+                    1 for item in result.get("final_assignments", [])
+                    if item.vehicle_id == vehicle_id
+                )
+
+                with col1:
+                    st.metric("Collection Stops", len(route))
+
+                with col2:
+                    st.metric("Total Distance", f"{total_distance:.1f} km")
+
+                with col3:
+                    st.metric("Assigned Tasks", assigned_count)
+
+                st.dataframe(
+                    route_df,
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+                if route:
+
+                    st.caption(
+                        f"Route: {' → '.join([start] + list(route))}"
                     )
 
-                    st.markdown(f"**START:** {start}")
+                else:
 
-                    for number, stop in enumerate(route, start=1):
-
-                        st.write(f"  {number}. {stop}")
-
-                    if route:
-
-                        st.markdown(f"**FINISH:** {route[-1]}")
+                    st.caption("No collection stops assigned.")
 
     else:
 
@@ -775,7 +811,7 @@ if result:
 else:
 
     st.info("Collection routes will appear after running the system.")
-
+    
 
 # --------------------------------------------------
 # VEHICLE FAILURE AND RECOVERY
