@@ -265,7 +265,12 @@ def load_data():
 
 
 try:
-    bins_data, vehicles_data, distance_data = load_data()
+    bins_data, _, distance_data = load_data()
+
+    # Always load the latest vehicle information
+    vehicles_data = pd.read_csv(
+        BASE_DIR / "data" / "vehicles.csv"
+    )
 
 except Exception as error:
     st.error(f"Unable to load project data: {error}")
@@ -351,11 +356,15 @@ def execute_workflow(failed_vehicle):
 
 with st.sidebar:
 
+    st.image(
+        BASE_DIR / "images" / "SmartCityRecyclingatDawn.png",
+        use_container_width=True
+    )
+
     st.markdown(
         """
         <div style="text-align:center;">
-            <div style="font-size:42px;">♻️</div>
-            <h2 style="margin:0;">IWMS</h2>
+            <h2 style="margin:0;">♻️ IWMS</h2>
             <p style="font-size:30px; font-weight:bold;">
                 INTELLIGENT WASTE OPERATIONS
             </p>
@@ -431,12 +440,6 @@ if run_clicked:
 # HEADER
 # --------------------------------------------------
 
-# Dashboard banner
-st.image(
-    BASE_DIR / "images" / "SmartCityRecyclingatDawn.png",
-    use_container_width=True
-)
-
 st.markdown(
     '<div class="main-title">♻ Intelligent Waste Management</div>',
     unsafe_allow_html=True
@@ -470,7 +473,7 @@ if result:
         (len(bins_data), "Total Waste Bins", "▤"),
         (len(result.get("requests", [])), "Collection Requests", "♻"),
         (len(result.get("final_assignments", [])), "Final Assignments", "🚛"),
-        (len(result.get("recovered_assignments", [])), "Recovered Tasks", "↻")
+        (len(result.get("failed_tasks", [])), "Unassigned After Recovery", "!")
     ]
 
 else:
@@ -644,7 +647,7 @@ if result:
         )
 
         failed = vehicle_id == st.session_state.last_run_vehicle
-        is_backup = vehicle_id == "V004"
+        is_backup = vehicle_id in ["V004", "V006"]
 
         with columns[index % 2]:
 
@@ -655,20 +658,23 @@ if result:
                 if failed:
 
                     st.error("✕ Failed (Simulated)")
+                    st.caption("Tasks transferred to other available vehicles where possible.")
 
                     st.write("Vehicle unavailable.")
 
                 elif is_backup:
 
-                    st.info("◆ Backup Vehicle")
+                    if assigned:
+
+                        st.warning("◆ Backup Vehicle Activated")
+
+                    else:
+
+                        st.info("◆ Backup Vehicle Available")
 
                     st.write(f"Capacity: **{capacity:.0f} kg**")
-
                     st.write(f"Assigned waste: **{used:.0f} kg**")
-
-                    st.write(
-                        f"Remaining capacity: **{capacity-used:.0f} kg**"
-                    )
+                    st.write(f"Remaining capacity: **{capacity-used:.0f} kg**")
 
                     st.progress(min(used / capacity, 1.0))
 
@@ -926,33 +932,41 @@ if result:
 
     if explanation:
 
-        st.markdown(
-            """
-            <div class="ai-panel">
+        # AI Assistant Panel
+        with st.container(border=True):
+
+            st.markdown(
+                """
                 <div class="ai-heading">
                     ✦ Gemini AI Analysis
                 </div>
                 <div class="ai-caption">
                     Intelligent system summary and operational recommendations
                 </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+                """,
+                unsafe_allow_html=True
+            )
 
+            left, center, right = st.columns([1, 2, 1])
+
+            with center:
+                st.image(
+                    BASE_DIR / "images" / "Chatbot.png",
+                    use_container_width=True
+                )
+
+        # AI Explanation
         with st.container(border=True):
-
+            st.markdown("### Operational Analysis")
             st.markdown(explanation)
 
     else:
-
         st.warning("No AI explanation was returned.")
 
 else:
-
     st.info("The AI operator explanation will appear after running the system.")
 
-
+    
 # --------------------------------------------------
 # FOOTER
 # --------------------------------------------------

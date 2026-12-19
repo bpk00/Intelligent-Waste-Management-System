@@ -17,7 +17,8 @@ class VehicleCoordinationAgent:
     def __init__(self, file_path):
         self.file_path = file_path
         self.vehicle_agents = []
-        self.backup_vehicle_ids = ["V004"]
+        self.backup_vehicle_ids = ["V004", "V006"]
+
 
     def allocate_vehicles(self, requests):
 
@@ -25,7 +26,7 @@ class VehicleCoordinationAgent:
 
         data = pd.read_csv(self.file_path)
 
-        # Create and retain all vehicle agents
+        # Create vehicle agents
         self.vehicle_agents = []
 
         for _, row in data.iterrows():
@@ -37,21 +38,28 @@ class VehicleCoordinationAgent:
                 available=str(row["available"]).lower() == "true"
             )
 
-            self.vehicle_agents.append(
-                VehicleBidAgent(vehicle)
-            )
+            self.vehicle_agents.append(VehicleBidAgent(vehicle))
 
-        # Exclude backup vehicles from normal allocation
-        normal_vehicle_agents = [
+        # Separate normal and backup vehicles
+        normal_agents = [
             agent for agent in self.vehicle_agents
             if agent.vehicle.available
             and agent.vehicle.vehicle_id not in self.backup_vehicle_ids
         ]
 
-        print(
-            "Normal vehicles:",
-            [a.vehicle.vehicle_id for a in normal_vehicle_agents]
-        )
+        backup_agents = [
+            agent for agent in self.vehicle_agents
+            if agent.vehicle.available
+            and agent.vehicle.vehicle_id in self.backup_vehicle_ids
+        ]
+
+        print("Normal vehicles:", [
+            a.vehicle.vehicle_id for a in normal_agents
+        ])
+
+        print("Backup vehicles:", [
+            a.vehicle.vehicle_id for a in backup_agents
+        ])
 
         priority_order = {
             "Urgent": 1,
@@ -69,89 +77,49 @@ class VehicleCoordinationAgent:
             )
         )
 
-        selected_agents = {}
-        successful_bids = {}
+        assignments = []
 
-        # Backtracking negotiation process
-        def negotiate(index):
+        # Allocate each task
+        for request in tasks:
 
-            if index == len(tasks):
-                return True
+            print("\nTask announced:", request.bin_id)
 
-            request = tasks[index]
+            # First request bids from normal vehicles
             bids = []
 
-            # Collect bids from normal vehicles
-            for agent in normal_vehicle_agents:
+            for agent in normal_agents:
 
                 bid = agent.submit_bid(request)
 
                 if bid:
-                    bids.append(bid)
+                    bids.append((agent, bid))
 
+            # Activate backup vehicles if normal vehicles cannot handle it
             if not bids:
-                return False
 
-            # Select the best-fit bid first
-            bids.sort(
-                key=lambda bid: bid["bid_score"]
-            )
+                print("Normal vehicles cannot handle this task.")
+                print("Activating backup vehicles...")
 
-            # Try each suitable vehicle
-            for bid in bids:
+                for agent in backup_agents:
 
-                vehicle_id = bid["vehicle_id"]
+                    bid = agent.submit_bid(request)
 
-                winning_agent = next(
-                    agent for agent in normal_vehicle_agents
-                    if agent.vehicle.vehicle_id == vehicle_id
-                )
+                    if bid:
+                        bids.append((agent, bid))
 
-                # Temporarily award the task
-                winning_agent.accept_task(request)
+            # No suitable vehicle available
+            if not bids:
 
-                selected_agents[index] = winning_agent
-                successful_bids[index] = bids
+                print("TASK NOT ASSIGNED:", request.bin_id)
+                print("Reason: Insufficient available vehicle capacity.")
+                continue
 
-                if negotiate(index + 1):
-                    return True
+            # Select best-fit vehicle
+            bids.sort(key=lambda item: item[1]["bid_score"])
 
-                # Restore capacity if allocation fails
-                winning_agent.remaining_capacity += request.waste_kg
+            winner, winning_bid = bids[0]
 
-                del selected_agents[index]
-                del successful_bids[index]
-
-            return False
-
-        success = negotiate(0)
-
-        if not success:
-            print("Unable to allocate all tasks.")
-            print("Additional vehicles or capacity are required.")
-            return []
-
-        assignments = []
-
-        # Display successful negotiation results
-        for index, request in enumerate(tasks):
-
-            print("\nTask announced:", request.bin_id)
-
-            for bid in successful_bids[index]:
-
-                print(
-                    bid["vehicle_id"],
-                    "submitted bid:",
-                    bid["bid_score"]
-                )
-
-            winner = selected_agents[index]
-
-            print(
-                "TASK AWARDED TO:",
-                winner.vehicle.vehicle_id
-            )
+            winner.accept_task(request)
 
             assignment = VehicleAssignment(
                 bin_id=request.bin_id,
@@ -163,8 +131,16 @@ class VehicleCoordinationAgent:
 
             assignments.append(assignment)
 
+            print("TASK AWARDED TO:", winner.vehicle.vehicle_id)
+
+        print("\n--- ALLOCATION SUMMARY ---")
+        print("Total requests:", len(tasks))
+        print("Assigned tasks:", len(assignments))
+        print("Unassigned tasks:", len(tasks) - len(assignments))
+
         return assignments
 
+    
     # Route Planning using Nearest Neighbour Algorithm
     def plan_routes(self, assignments):
 
