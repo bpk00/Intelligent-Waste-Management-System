@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -21,7 +20,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-
 # --------------------------------------------------
 # CUSTOM DESIGN
 # --------------------------------------------------
@@ -33,6 +31,7 @@ st.markdown("""
 
 html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
+    font-size: 20px !important;
 }
 
 .stApp {
@@ -43,7 +42,7 @@ html, body, [class*="css"] {
 
 .block-container {
     max-width: 1450px;
-    padding-top: 1.5rem;
+    padding-top: 1rem;
     padding-bottom: 2rem;
 }
 
@@ -53,31 +52,79 @@ html, body, [class*="css"] {
     background: linear-gradient(180deg, #102b55, #174477);
 }
 
-[data-testid="stSidebar"] * {
+/* Sidebar default text */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
     color: white !important;
+}
+
+/*   VEHICLE FAILURE DROPDOWN */
+
+/* Force blue dropdown border on hover, focus and open */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+    border: 1px solid #2d65bd !important;
+    box-shadow: 0 0 0 1px #2d65bd !important;
+    outline: none !important;
+}
+
+/* Override BaseWeb focus state */
+[data-testid="stSidebar"] [data-baseweb="select"]:focus-within > div {
+    border-color: #2d65bd !important;
+    box-shadow: 0 0 0 1px #2d65bd !important;
 }
 
 /* Titles */
 
 .main-title {
     color: #102b55;
-    font-size: 31px;
+    font-size: 35px;
     font-weight: 800;
     margin-bottom: 0;
 }
 
 .subtitle {
     color: #718096;
-    font-size: 14px;
+    font-size: 25px;
     margin-bottom: 25px;
 }
 
 .section-title {
     color: #102b55;
-    font-size: 19px;
+    font-size: 25px;
     font-weight: 750;
     margin-top: 25px;
     margin-bottom: 12px;
+}
+
+/* Remove Streamlit top header */
+header[data-testid="stHeader"] {
+    display: none;
+}
+
+/* Hide Streamlit toolbar */
+[data-testid="stToolbar"] {
+    display: none !important;
+}
+
+/* Hide Deploy button */
+.stDeployButton {
+    display: none !important;
+}
+
+/* Hide Main Menu */
+#MainMenu {
+    visibility: hidden;
+}
+
+/* Hide Streamlit footer */
+footer {
+    visibility: hidden;
 }
 
 /* Metric cards */
@@ -92,13 +139,13 @@ html, body, [class*="css"] {
 
 .metric-label {
     color: #718096;
-    font-size: 12px;
+    
     font-weight: 600;
 }
 
 .metric-value {
     color: #102b55;
-    font-size: 28px;
+    
     font-weight: 800;
     margin-top: 5px;
 }
@@ -126,14 +173,14 @@ html, body, [class*="css"] {
 
 .ai-heading {
     color: #174477;
-    font-size: 19px;
+    
     font-weight: 800;
     margin-bottom: 8px;
 }
 
 .ai-caption {
     color: #64748b;
-    font-size: 12px;
+    
     margin-bottom: 12px;
 }
 
@@ -143,6 +190,44 @@ div.stButton > button {
     border-radius: 9px;
     font-weight: 650;
     min-height: 43px;
+}
+
+/* Run button */
+div.stButton > button[kind="primary"] {
+    background-color: #C53948 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 9px !important;
+    
+    font-weight: 700 !important;
+    min-height: 48px !important;
+}
+
+div.stButton > button[kind="primary"]:hover {
+    border: 1px solid white !important;
+    border-color: white !important;
+}
+
+/* Reset button */
+div.stButton > button[kind="secondary"] {
+    background-color: #ffffff !important;
+    color: black !important;
+    border: 1px solid #C53948 !important;
+    border-radius: 9px !important;
+    font-weight: 650 !important;
+    min-height: 43px !important;
+}
+
+div.stButton > button[kind="secondary"]:hover {
+    background-color: #e8f0fc !important;
+    color: black !important;
+    border-color: #C53948 !important;
+}
+
+/* Force black text inside sidebar Reset button */
+[data-testid="stSidebar"] div.stButton > button[kind="secondary"],
+[data-testid="stSidebar"] div.stButton > button[kind="secondary"] * {
+    color: black !important;
 }
 
 /* Progress bars */
@@ -155,7 +240,6 @@ div.stButton > button {
 
 .small-note {
     color: #718096;
-    font-size: 12px;
 }
 
 </style>
@@ -272,7 +356,7 @@ with st.sidebar:
         <div style="text-align:center;">
             <div style="font-size:42px;">♻️</div>
             <h2 style="margin:0;">IWMS</h2>
-            <p style="font-size:11px;">
+            <p style="font-size:30px; font-weight:bold;">
                 INTELLIGENT WASTE OPERATIONS
             </p>
         </div>
@@ -321,13 +405,16 @@ with st.sidebar:
     run_clicked = st.button(
         "▶ Run Waste Management System",
         type="primary",
-        use_container_width=True
+        use_container_width=True,
+        key="run_system"
     )
 
     st.button(
         "↻ Reset Dashboard",
+        type="secondary",
         use_container_width=True,
-        on_click=reset_dashboard
+        on_click=reset_dashboard,
+        key="reset_dashboard"
     )
 
     st.divider()
@@ -344,6 +431,12 @@ if run_clicked:
 # HEADER
 # --------------------------------------------------
 
+# Dashboard banner
+st.image(
+    BASE_DIR / "images" / "SmartCityRecyclingatDawn.png",
+    use_container_width=True
+)
+
 st.markdown(
     '<div class="main-title">♻ Intelligent Waste Management</div>',
     unsafe_allow_html=True
@@ -351,7 +444,7 @@ st.markdown(
 
 st.markdown(
     """
-    <div class="subtitle">
+    <div class="subtitle" style="font-size:20px;">
         Multi-Agent Waste Monitoring, Intelligent Collection,
         Vehicle Coordination and Recovery
     </div>
@@ -399,7 +492,7 @@ for column, (value, label, symbol) in zip(columns, metrics):
         st.markdown(
             f"""
             <div class="metric-card">
-                <div style="font-size:23px;">{symbol}</div>
+                <div style="">{symbol}</div>
                 <div class="metric-label">{label}</div>
                 <div class="metric-value">{value}</div>
             </div>
@@ -868,7 +961,7 @@ st.divider()
 
 st.markdown(
     """
-    <div style="text-align:center; color:#718096; font-size:12px;">
+    <div style="text-align:center; color:#718096;">
         ♻ IWMS | Intelligent Waste Management System<br>
         Multi-Agent Simulation | Python | LangGraph | Gemini AI
     </div>
