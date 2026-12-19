@@ -1,8 +1,10 @@
-# Intelligent Waste Management System (IWMS)
+# ♻️ Intelligent Waste Management System (IWMS)
 
 An intelligent multi-agent system for monitoring waste bins, prioritising waste collection, coordinating collection vehicles, planning collection routes, and recovering from vehicle failures.
 
-## 1. Project Overview
+---
+
+## 📌 1. Project Overview
 
 The **Intelligent Waste Management System (IWMS)** is a simulation-based waste management solution developed using multi-agent system concepts.
 
@@ -14,7 +16,9 @@ It also supports backup vehicle activation and task recovery when a vehicle fail
 
 A Streamlit dashboard provides a visual interface for monitoring waste levels, vehicle assignments, collection routes, system status, and AI-generated operational explanations.
 
-## 2. Main Objectives
+---
+
+## 🎯 2. Main Objectives
 
 - Monitor waste levels in multiple collection bins.
 - Identify bins that require waste collection.
@@ -27,68 +31,71 @@ A Streamlit dashboard provides a visual interface for monitoring waste levels, v
 - Validate vehicle assignments and collection tasks.
 - Provide understandable operational explanations using Gemini AI.
 
-## 3. System Architecture
+---
+
+## 🏗️ 3. System Architecture
 
 The system follows a multi-agent architecture in which specialised agents perform different responsibilities and cooperate to complete waste collection operations.
 
-### Agent Workflow
+### 🔄 Agent Workflow
 
 ```text
-       Simulated Waste Sensors
-                 |
-                 v
-        Monitoring Agent
-                 |
-                 v
-         Decision Agent
-                 |
-                 v
-    Vehicle Coordination Agent
-                 |
-                 v
-       Vehicle Bid Agent
-                 |
-                 v
-       Vehicle Allocation
-                 |
-                 v
-        Collection Routes
-                 |
-                 v
-       Vehicle Failure?
-                 |
-          Yes    |    No
-            |    |
-            v    |
-       Recovery Agent
-            |    |
-            v    v
-       Validation Agent
-                 |
-                 v
-          Final Results
-                 |
-                 v
-         Streamlit Dashboard
-                 |
-                 v
-        Gemini AI Explanation
+          Simulated Waste Sensors
+                    |
+                    v
+           Monitoring Agent
+                    |
+                    v
+            Decision Agent
+                    |
+                    v
+       Vehicle Coordination Agent
+                    |
+                    v
+          Vehicle Bid Agent
+                    |
+                    v
+          Vehicle Allocation
+                    |
+                    v
+           Collection Routes
+                    |
+                    v
+          Vehicle Failure?
+                    |
+             Yes    |    No
+               |    |
+               v    |
+          Recovery Agent
+               |    |
+               v    v
+          Validation Agent
+                    |
+                    v
+             Final Results
+                    |
+                    v
+          Streamlit Dashboard
+                    |
+                    v
+          Gemini AI Explanation
 ```
 
-## 4. Intelligent Agents and Responsibilities
+---
 
-### 4.1 Monitoring Agent
+## 🤖 4. Intelligent Agents and Responsibilities
 
-The Monitoring Agent observes the simulated waste sensor readings and identifies the current waste conditions of each bin.
+### 📡 4.1 Monitoring Agent
 
-Responsibilities:
+The Monitoring Agent observes simulated waste sensor readings and identifies the current waste conditions of each bin.
 
+**Responsibilities:**
 - Read waste-level information.
 - Monitor multiple waste bins.
 - Identify bins that require collection.
 - Generate collection requests based on waste levels.
 
-### 4.2 Decision Agent
+### 🧠 4.2 Decision Agent
 
 The Decision Agent analyses waste levels and determines collection priorities.
 
@@ -103,12 +110,11 @@ The system uses the following priority rules:
 
 These rules allow the system to prioritise bins with higher waste levels.
 
-### 4.3 Vehicle Coordination Agent
+### 🚛 4.3 Vehicle Coordination Agent
 
-The Vehicle Coordination Agent manages the available collection vehicles and allocates collection tasks.
+The Vehicle Coordination Agent manages available collection vehicles and allocates collection tasks.
 
-Responsibilities:
-
+**Responsibilities:**
 - Identify available vehicles.
 - Check vehicle capacity.
 - Coordinate task allocation.
@@ -117,7 +123,7 @@ Responsibilities:
 
 The system uses a greedy best-fit allocation approach to select a suitable vehicle for each collection task.
 
-### 4.4 Vehicle Bid Agent
+### 🤝 4.4 Vehicle Bid Agent
 
 The Vehicle Bid Agent evaluates potential vehicle assignments.
 
@@ -125,7 +131,7 @@ It considers the remaining vehicle capacity after accepting a collection task an
 
 This allows the coordination process to select a suitable vehicle instead of assigning tasks randomly.
 
-### 4.5 Recovery Agent
+### 🔧 4.5 Recovery Agent
 
 The Recovery Agent handles unexpected vehicle failures.
 
@@ -141,7 +147,7 @@ When a vehicle failure is simulated, the agent:
 
 This provides adaptability and fault recovery within the system.
 
-### 4.6 Validation Agent
+### ✅ 4.6 Validation Agent
 
 The Validation Agent checks the final vehicle assignments and collection results.
 
@@ -154,7 +160,9 @@ It verifies whether:
 
 The agent provides a validation result for the final system output.
 
-## 5. Intelligent System Capabilities
+---
+
+## 🧩 5. Intelligent System Capabilities
 
 The system demonstrates several intelligent system characteristics.
 
@@ -168,19 +176,19 @@ The system demonstrates several intelligent system characteristics.
 | Recovery | Reassigns pending tasks after vehicle failures. |
 | Validation | Checks final assignments and capacity constraints. |
 
-## 6. Vehicle Management
+---
+
+## 🚚 6. Vehicle Management
 
 The system includes normal collection vehicles and backup vehicles.
 
-### Normal Vehicles
-
+**Normal Vehicles**
 - V001
 - V002
 - V003
 - V005
 
-### Backup Vehicles
-
+**Backup Vehicles**
 - V004
 - V006
 
@@ -196,7 +204,9 @@ Each vehicle has:
 
 The system checks available capacity before assigning collection tasks.
 
-## 7. Collection Route Planning
+---
+
+## 🗺️ 7. Collection Route Planning
 
 The system generates collection routes based on vehicle starting locations and assigned collection stops.
 
@@ -214,7 +224,9 @@ The dashboard presents the generated routes in a structured format.
 
 **Note:** Route distances are calculated using the supplied simulated distance matrix. The map representation is illustrative and does not provide live GPS tracking or real road navigation.
 
-## 8. Vehicle Failure Simulation
+---
+
+## ⚠️ 8. Vehicle Failure Simulation
 
 The system provides a facility to simulate vehicle failures.
 
@@ -224,11 +236,13 @@ When a vehicle fails, the Recovery Agent attempts to reassign its pending collec
 
 This demonstrates fault tolerance and adaptive decision-making.
 
-## 9. Streamlit Dashboard
+---
+
+## 🖥️ 9. Streamlit Dashboard
 
 The system includes an interactive dashboard developed using Streamlit.
 
-### Dashboard Features
+### 📊 Dashboard Features
 
 **1. Dashboard Overview**
 - Displays important system information.
@@ -267,10 +281,12 @@ The system includes an interactive dashboard developed using Streamlit.
 - Uses Gemini AI to explain system operations.
 - Provides a natural-language summary of collection decisions.
 - Explains vehicle allocation and recovery outcomes.
-- Provides operational insights based on the workflow results.
+- Provides operational insights based on workflow results.
 - Includes a fallback explanation when AI services are unavailable.
 
-## 10. Technologies Used
+---
+
+## 🛠️ 10. Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -284,7 +300,9 @@ The system includes an interactive dashboard developed using Streamlit.
 | Google Gemini API | AI-generated operational explanations |
 | CSV | Simulated sensor, vehicle and distance data |
 
-## 11. Project Structure
+---
+
+## 📁 11. Project Structure
 
 ```text
 Intelligent-Waste-Management-System/
@@ -323,9 +341,11 @@ Intelligent-Waste-Management-System/
 └── README.md
 ```
 
-## 12. Installation and Setup
+---
 
-### Prerequisites
+## ⚙️ 12. Installation and Setup
+
+### 📋 Prerequisites
 
 - Python 3.10 or later
 - pip
@@ -388,7 +408,9 @@ streamlit run app.py
 
 The dashboard will open in your default web browser.
 
-## 13. Running the Workflow Tests
+---
+
+## 🧪 13. Running the Workflow Tests
 
 To execute the workflow independently of the dashboard, run:
 
@@ -402,7 +424,7 @@ This allows the agent workflow, vehicle allocation, recovery process and validat
 
 The system also supports custom sensor readings through the workflow.
 
-Example:
+**Example:**
 
 ```python
 from workflows.waste_workflow import run_waste_system
@@ -421,7 +443,9 @@ run_waste_system(
 
 This example simulates a situation where all six waste bins have high waste levels.
 
-## 14. Example System Scenarios
+---
+
+## 🔍 14. Example System Scenarios
 
 ### Scenario 1: Normal Waste Collection
 
@@ -450,7 +474,9 @@ When no available vehicle has sufficient remaining capacity, the affected task r
 
 The system does not discard other successful vehicle assignments.
 
-## 15. Project Limitations
+---
+
+## ⚠️ 15. Project Limitations
 
 - Waste sensor readings are simulated rather than collected from physical IoT devices.
 - Vehicle locations are predefined rather than obtained through live GPS.
@@ -459,7 +485,9 @@ The system does not discard other successful vehicle assignments.
 - Vehicle allocation uses a greedy best-fit approach rather than a globally optimal route optimisation algorithm.
 - Gemini explanations depend on API availability and internet connectivity.
 
-## 16. Future Improvements
+---
+
+## 🚀 16. Future Improvements
 
 - Integrate real IoT waste-level sensors.
 - Introduce live GPS-based vehicle tracking.
@@ -469,7 +497,9 @@ The system does not discard other successful vehicle assignments.
 - Develop a database for storing historical waste collection information.
 - Add user authentication and role-based access.
 
-## 17. Academic Project Information
+---
+
+## 🎓 17. Academic Project Information
 
 **Project Name:** Intelligent Waste Management System (IWMS)
 
@@ -481,8 +511,13 @@ The system does not discard other successful vehicle assignments.
 
 ---
 
-**IWMS – Intelligent decisions for smarter waste collection.**
+## 🖼️ Project Images
 
-## Project Dashboard
+### IWMS Dashboard
 
 ![IWMS Dashboard](images/dashboard.png)
+
+
+---
+
+**♻️ IWMS – Intelligent decisions for smarter waste collection.**
