@@ -4,6 +4,8 @@
 venv/
 .venv/
 env/
+.venv
+venv
 
 # Environment Variables and API Keys
 .env
